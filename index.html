@@ -1,87 +1,236 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+    DOCTYPE indique au navigateur que cette page utilise HTML5.
+    Sans cette ligne, certains navigateurs peuvent passer en "mode compatibilite".
+-->
+<html lang="fr">
+<!--
+    lang="fr" aide les lecteurs d'ecran, les moteurs de recherche et la correction orthographique.
+    On met "en" pour anglais, "fr" pour francais, etc.
+-->
 <head>
+    <!--
+        Le CSS est relie avec <link>.
+        Le fichier styles.css contient la presentation visuelle de la page.
+    -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- UTF-8 permet d'afficher correctement les accents et caracteres speciaux. -->
     <meta charset="UTF-8">
+
+    <!-- Indispensable pour le responsive: la largeur de la page suit la largeur de l'ecran. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cours</title>
+
+    <!-- Description utile pour les moteurs de recherche. -->
+    <meta name="description" content="Page de demonstration HTML et CSS pour une formation.">
+
+    <!-- Le title apparait dans l'onglet du navigateur. -->
+    <title>Cours HTML - CSS</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <!-- Lien externe --- target blank permet de rediriger vers le lien dans un onglet different -->
-            <a title="Lien vers slides" target="_blank" href="https://docs.google.com/presentation/d/1AdCmFLV8yM4moTSYfB1SLP2Zt6CAkDBEFKW3uGP8lck/edit?slide=id.g2201f229d97_0_181#slide=id.g2201f229d97_0_181">Clique ici</a>
+    <!--
+        <header> represente l'en-tete visible de la page.
+        On y place souvent le logo, le titre du site ou la navigation.
+    -->
+    <header class="site-header">
+        <!--
+            <nav> regroupe les liens de navigation principaux.
+            aria-label decrit le role du menu pour les technologies d'assistance.
+        -->
+        <nav class="navBar" aria-label="Navigation principale">
+            <!-- target="_blank" ouvre un nouvel onglet; rel="noopener noreferrer" est conseille pour la securite. -->
+            <a class="links" title="Lien vers les slides" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/presentation/d/1AdCmFLV8yM4moTSYfB1SLP2Zt6CAkDBEFKW3uGP8lck/edit?slide=id.g2201f229d97_0_181#slide=id.g2201f229d97_0_181">Slides</a>
 
-            <!-- Lien interne -->
-            <a href="./contact.html">Contact</a>
-            <a href="#ancre">Ancre</a>
-            <a href="./form.html">Formulaire</a>
+            <!-- Liens internes vers d'autres pages du meme dossier. -->
+            <a class="links" href="./contact.html">Contact</a>
+            <a class="links" href="./form.html">Formulaire</a>
+
+            <!-- Lien d'ancre: il pointe vers un element qui possede id="ancre". -->
+            <a class="links" href="#ancre">Ancre</a>
         </nav>
     </header>
 
+    <!--
+        <main> contient le contenu principal.
+        Il ne devrait normalement y avoir qu'un seul <main> par page.
+    -->
     <main>
-        <!-- Differents titres -->
-        <h1>Intro à HTML - CSS</h1> <!-- Attention -> Un seul H1 par page -->
-        <section>
-            <h2>Sous titre</h2>
-            <!-- Balise de paragraphe -->
-            <p class="section1Text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus maiores dolores nemo quae illo, placeat a rerum excepturi nulla ipsam nobis aspernatur eveniet deleniti inventore? Perspiciatis nam facilis sed eum!</p>
+        <!-- Un seul h1 par page est une bonne pratique: il annonce le sujet principal. -->
+        <h1 class="title">Intro a HTML - CSS</h1>
 
-            <h2>Sous titre 2</h2>
-            <p class="section1Text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus maiores dolores nemo <br> quae illo, placeat a rerum excepturi nulla ipsam nobis aspernatur eveniet deleniti inventore? Perspiciatis nam facilis sed eum!</p>
+        <!--
+            Les liens <a> sont inline par defaut.
+            href="#" sert parfois pour les demos, mais un vrai lien doit pointer vers une vraie destination.
+        -->
+        <p class="demo-links">
+            <a class="atest" href="#texte">Lien vers le texte</a>
+            <a class="atest" href="#listes">Lien vers les listes</a>
+        </p>
 
-            <!-- <br> = saut de ligne -->
+        <!--
+            <section> decoupe la page en grandes parties thematiques.
+            Chaque section devrait avoir un titre clair.
+        -->
+        <section id="texte" class="lesson-section">
+            <h2>Texte et titres</h2>
 
-            <h2 id="sousTitreImportant">Sous sous titre</h2>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis numquam commodi minus blanditiis atque voluptatem <hr> facilis magnam accusamus nihil ratione? Corporis obcaecati doloribus dolor quia exercitationem voluptatum atque, officia quas?</p>
+            <!--
+                <p> represente un paragraphe.
+                class permet de cibler plusieurs elements en CSS.
+            -->
+            <p class="section1Text">
+                HTML sert a structurer le contenu: titres, paragraphes, liens, images,
+                listes, tableaux et formulaires.
+            </p>
+
+            <!-- strong donne une importance semantique; b met seulement en gras visuellement. -->
+            <p>
+                Exemple avec <strong>un texte important</strong>, <em>un texte insiste</em>,
+                <mark>un passage surligne</mark> et <small>une note secondaire</small>.
+            </p>
+
+            <!-- <br> force un saut de ligne, mais il ne faut pas l'utiliser pour faire de la mise en page. -->
+            <p class="section2Text">
+                Premiere ligne de texte.<br>
+                Deuxieme ligne apres un saut force avec la balise br.
+            </p>
+
+            <!--
+                <hr> cree une separation thematique.
+                Ce n'est pas seulement une ligne decorative: elle separe deux idees.
+            -->
+            <hr>
+
+            <!-- id doit etre unique dans la page; il sert aux ancres et au ciblage CSS/JS. -->
+            <h3 id="sousTitreImportant">Titre avec un id unique</h3>
+            <p>
+                Un id identifie un element precis. Une class identifie une famille d'elements.
+            </p>
         </section>
 
+        <section id="listes" class="lesson-section">
+            <h2>Listes</h2>
 
-        <section>
-            <h2>Formulaire</h2>
+            <!--
+                <ul> = unordered list, liste non ordonnee.
+                Important: les enfants directs d'une liste doivent etre des <li>.
+            -->
+            <h3>Liste non ordonnee</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+
+            <!-- <ol> = ordered list, liste numerotee. -->
+            <h3>Liste ordonnee</h3>
+            <ol>
+                <li>Creer le fichier HTML</li>
+                <li>Ajouter le contenu</li>
+                <li>Relier le CSS</li>
+            </ol>
+
+            <!-- <dl> sert aux definitions: dt = terme, dd = description. -->
+            <h3>Liste de definitions</h3>
+            <dl>
+                <dt>HTML</dt>
+                <dd>Langage de balisage qui structure le contenu.</dd>
+                <dt>CSS</dt>
+                <dd>Langage qui gere l'apparence visuelle.</dd>
+            </dl>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Images, figure et accessibilite</h2>
+
+            <!--
+                figure regroupe une image et sa legende.
+                alt decrit l'image si elle ne s'affiche pas ou pour un lecteur d'ecran.
+            -->
+            <figure class="demo-figure">
+                <img class="img" src="./image1.png" alt="Capture d'ecran d'une page HTML utilisee en demonstration">
+                <figcaption>Exemple d'image avec une legende.</figcaption>
+            </figure>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Tableau</h2>
+
+            <!--
+                Un tableau sert a afficher des donnees tabulaires, pas a faire la mise en page.
+                th = cellule d'en-tete, td = cellule de donnee.
+            -->
+            <table class="demo-table">
+                <caption>Exemple de planning de cours</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Jour</th>
+                        <th scope="col">Sujet</th>
+                        <th scope="col">Objectif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lundi</td>
+                        <td>HTML</td>
+                        <td>Structurer une page</td>
+                    </tr>
+                    <tr>
+                        <td>Mardi</td>
+                        <td>CSS</td>
+                        <td>Styliser une interface</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="lesson-section layout-demo">
+            <h2>Elements de structure</h2>
+
+            <!--
+                article represente un contenu autonome: carte, article de blog, produit, actualite.
+                data-* permet de stocker une information personnalisee exploitable en JavaScript/CSS.
+            -->
+            <article class="product-card" data-category="demo">
+                <h3>Carte produit</h3>
+                <p>Ceci est la description du produit.</p>
+                <p>Prix : <span class="span1">12.50 EUR</span></p>
+                <button type="button">Ajouter</button>
+            </article>
+
+            <!-- aside represente une information complementaire. -->
+            <aside class="note">
+                <h3>Note</h3>
+                <p>Le HTML donne du sens au contenu. Le CSS gere la presentation.</p>
+            </aside>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Dialogue</h2>
+
+            <!--
+                <dialog> cree une boite de dialogue native.
+                L'attribut open l'affiche directement pour la demonstration.
+            -->
             <dialog open>
-                <p>Voulez vous confirmer ?</p>
-                <button>oui</button>
-                <button>non</button>
+                <p>Voulez-vous confirmer ?</p>
+                <form method="dialog">
+                    <button value="oui">Oui</button>
+                    <button value="non">Non</button>
+                </form>
             </dialog>
         </section>
 
-        <!-- <hr> permet saut de ligne avec ligne -->
+        <!-- Espace volontaire pour montrer le fonctionnement de l'ancre. -->
+        <div class="spacer" aria-hidden="true"></div>
 
-        
-
-        <ul>
-            <h4>Liste non ordonée</h4>
-            <li>12</li>
-            <li>23</li>
-            <li>56</li>
-        </ul>
-
-        <ol>
-            <h4>Liste ordonée</h4>
-            <li>12</li>
-            <li>23</li>
-            <li>56</li>
-        </ol>
-
-        <dl> <!--Gerer definitions-->
-            <dt>Html</dt>
-            <dd>Langage de balisage</dd>
-        </dl>
-
-        
-        <br><br><br><br><br><br><br><br>
-        <!-- Id va permettre de creer une ancre -->
-        <h3 id="ancre">ancre</h3>
-
-        <div>
-            <h2>Carte produit</h2>
-            <p>Ceci est la deescription</p>
-            <p>prix : <span class="span1">12.50</span></p>
-        </div>
+        <!-- Id va permettre de creer une ancre depuis le lien href="#ancre". -->
+        <h2 id="ancre">Zone cible de l'ancre</h2>
     </main>
 
-    <footer>
-        Copyrigth 2026
+    <!-- footer contient les informations de bas de page. -->
+    <footer class="site-footer">
+        <p>Copyright 2026 - Demo HTML/CSS</p>
     </footer>
 </body>
 </html>

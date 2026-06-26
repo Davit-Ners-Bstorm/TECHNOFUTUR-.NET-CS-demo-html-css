@@ -1,40 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
+    <link rel="stylesheet" href="styles.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Exemples de champs de formulaire HTML.">
+    <title>Formulaire</title>
 </head>
 <body>
-    <h1>Formulaire de connexion</h1>
-    <form action="">
-        <div>
-            <label for="nom">Nom</label>
-            <input required id="nom" type="text">
-        </div>
-        <div>
-            <label for="dob">Date de naissance</label>
-            <input id="dob" type="date">
-        </div>
-        <div>
-            <label for="taille">Taille en cm</label>
-            <input id="taille" type="number">
-        </div>
-        <div>
-            <label for="mail">Email</label>
-            <input id="mail" type="email">
-        </div>
-        <div>
-            <label for="nom">Majeur</label>
-            <input id="nom" type="checkbox">
-        </div>
-        <select name="select" id="">
-            <option value="">Belgique</option>
-            <option value="">France</option>
-            <option value="">Espagne</option>
-        </select>
+    <header class="site-header">
+        <nav class="navBar" aria-label="Navigation principale">
+            <a class="links" href="./index.html">Accueil</a>
+            <a class="links" href="./contact.html">Contact</a>
+        </nav>
+    </header>
 
-        <button type="submit">Confirmer</button>
-    </form>
+    <main>
+        <h1 class="title">Formulaire de connexion</h1>
+
+        <!--
+            form regroupe les champs envoyes ensemble.
+            action indique l'URL de destination.
+            method="get" envoie les donnees dans l'URL; method="post" les envoie dans le corps de la requete.
+        -->
+        <form class="demo-form" action="#" method="post">
+            <!-- fieldset regroupe des champs lies; legend donne un titre au groupe. -->
+            <fieldset>
+                <legend>Informations personnelles</legend>
+
+                <div class="form-row">
+                    <!-- for doit correspondre a l'id de l'input pour lier le label au champ. -->
+                    <label for="nom">Nom</label>
+                    <input required id="nom" name="nom" type="text" placeholder="Dupont" autocomplete="family-name">
+                </div>
+
+                <div class="form-row">
+                    <label for="prenom">Prenom</label>
+                    <input id="prenom" name="prenom" type="text" placeholder="Marie" autocomplete="given-name">
+                </div>
+
+                <div class="form-row">
+                    <label for="dob">Date de naissance</label>
+                    <input id="dob" name="date-naissance" type="date">
+                </div>
+
+                <div class="form-row">
+                    <label for="taille">Taille en cm</label>
+                    <input id="taille" name="taille" type="number" min="80" max="250" step="1">
+                </div>
+
+                <div class="form-row">
+                    <label for="mail">Email</label>
+                    <input id="mail" name="email" type="email" placeholder="nom@example.com" autocomplete="email">
+                </div>
+
+                <div class="form-row">
+                    <label for="password">Mot de passe</label>
+                    <input id="password" name="password" type="password" minlength="8" autocomplete="current-password">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Preferences</legend>
+
+                <!-- checkbox = choix vrai/faux; l'id doit rester unique. -->
+                <div class="form-row checkbox-row">
+                    <input id="majeur" name="majeur" type="checkbox">
+                    <label for="majeur">Je suis majeur</label>
+                </div>
+
+                <!-- radio = choix unique entre plusieurs options qui partagent le meme name. -->
+                <p class="field-label">Niveau</p>
+                <div class="choice-group">
+                    <input id="debutant" name="niveau" type="radio" value="debutant">
+                    <label for="debutant">Debutant</label>
+
+                    <input id="intermediaire" name="niveau" type="radio" value="intermediaire">
+                    <label for="intermediaire">Intermediaire</label>
+                </div>
+
+                <div class="form-row">
+                    <label for="pays">Pays</label>
+                    <select name="pays" id="pays">
+                        <option value="">Choisir un pays</option>
+                        <option value="be">Belgique</option>
+                        <option value="fr">France</option>
+                        <option value="es">Espagne</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Votre message"></textarea>
+                </div>
+            </fieldset>
+
+            <!--
+                type="submit" envoie le formulaire.
+                type="reset" remet les champs a leur valeur initiale.
+                type="button" ne fait rien par defaut, il sert souvent avec JavaScript.
+            -->
+            <div class="form-actions">
+                <button type="submit">Confirmer</button>
+                <button type="reset">Effacer</button>
+            </div>
+        </form>
+    </main>
 </body>
 </html>

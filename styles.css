@@ -1,0 +1,355 @@
+/*
+    CSS = Cascading Style Sheets.
+    Il sert a definir l'apparence: couleurs, tailles, espacements, disposition, animations...
+*/
+
+/*
+    Le selecteur universel * cible tous les elements.
+    box-sizing: border-box rend les tailles plus faciles a calculer:
+    width inclut le padding et la bordure.
+*/
+* {
+    box-sizing: border-box;
+}
+
+/*
+    :root represente l'element html.
+    On y place souvent les variables CSS reutilisables.
+*/
+:root {
+    --color-primary: #1d4ed8;
+    --color-accent: #b91c1c;
+    --color-surface: #f8fafc;
+    --color-text: #1f2937;
+    --spacing: 1rem;
+}
+
+/*
+    body contient tout ce qui est visible dans la page.
+    margin: 0 supprime la marge par defaut du navigateur.
+*/
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: #ffffff;
+}
+
+/*
+    Une image responsive ne depasse pas son conteneur.
+*/
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/*
+    Les liens ont plusieurs etats utiles:
+    :hover quand la souris passe dessus,
+    :focus-visible quand l'utilisateur navigue au clavier.
+*/
+a {
+    color: var(--color-primary);
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--color-accent);
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navBar {
+    background-color: #333333;
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+/*
+    .links cible tous les elements qui ont class="links".
+    Une class est reutilisable plusieurs fois dans la page.
+*/
+.links {
+    color: snow;
+    text-decoration: none;
+    border: 2px solid #ef4444;
+    border-radius: 8px;
+    outline: 2px solid transparent;
+    padding: 0.75rem 1rem;
+}
+
+.links:hover,
+.links:focus-visible {
+    color: #ffffff;
+    background-color: #ef4444;
+    outline-color: #facc15;
+}
+
+/*
+    main limite la largeur du contenu pour ameliorer la lisibilite.
+*/
+main {
+    width: min(1100px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.title {
+    color: var(--color-primary);
+    margin: 0 0 1rem;
+    font-size: 2rem;
+}
+
+/*
+    h2 cible toutes les balises h2.
+    Plus le selecteur est general, plus il peut avoir d'effets sur toute la page.
+*/
+h2 {
+    color: rgba(185, 28, 28, 0.85);
+}
+
+.lesson-section {
+    margin: 2rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid #d1d5db;
+}
+
+.demo-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.atest {
+    display: inline-block;
+    padding: 0.4rem 0.6rem;
+    background-color: var(--color-surface);
+}
+
+.section1Text {
+    font-weight: 700;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    /*
+        text-transform: uppercase;
+        Cette propriete transforme visuellement le texte en majuscules.
+    */
+}
+
+.section2Text {
+    color: #374151;
+}
+
+/*
+    #ancre cible l'element qui a id="ancre".
+    Un id doit etre unique dans le document.
+*/
+#ancre {
+    color: #e29228;
+    scroll-margin-top: 6rem;
+}
+
+#ancre:hover {
+    border-bottom: 2px solid red;
+}
+
+.demo-figure {
+    margin: 0;
+}
+
+.demo-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.demo-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.demo-table caption {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.demo-table th,
+.demo-table td {
+    border: 1px solid #d1d5db;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.demo-table th {
+    background-color: var(--color-surface);
+}
+
+/*
+    CSS Grid est pratique pour creer des colonnes.
+    minmax evite d'avoir des colonnes trop petites sur mobile.
+*/
+.layout-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.product-card,
+.note,
+.contact-card {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 1rem;
+    background-color: var(--color-surface);
+}
+
+.span1 {
+    font-weight: 700;
+    color: #047857;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #ffffff;
+    background-color: var(--color-primary);
+    cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+    background-color: #1e40af;
+}
+
+dialog {
+    position: static;
+    display: block;
+    margin: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.spacer {
+    height: 12rem;
+}
+
+.site-footer {
+    padding: 2rem;
+    text-align: center;
+    color: #ffffff;
+    background-color: #333333;
+}
+
+.divtest {
+    background-color: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 1rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.img {
+    width: min(100%, 640px);
+}
+
+.media-frame {
+    border: 0;
+    border-radius: 12px;
+}
+
+.demo-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 720px;
+}
+
+fieldset {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+legend {
+    font-weight: 700;
+}
+
+.form-row {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.75rem 0;
+}
+
+.checkbox-row {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+}
+
+.choice-group {
+    display: flex;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.field-label {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    padding: 0.65rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid #bfdbfe;
+    border-color: var(--color-primary);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/*
+    Media query: les regles a l'interieur s'appliquent seulement sous 700px.
+    C'est une base du responsive design.
+*/
+@media (max-width: 700px) {
+    .navBar {
+        justify-content: flex-start;
+        padding: 1rem;
+    }
+
+    .links {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
